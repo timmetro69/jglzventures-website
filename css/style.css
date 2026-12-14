@@ -87,9 +87,26 @@ section {
   height: 68px;
 }
 
+.header-inner picture,
+.hero-content picture,
+.footer-inner picture,
+.venture-product picture {
+  display: contents;
+}
+
+/* picture { display: contents } would otherwise put <source> in the parent
+   flex layout and add a gap. Source selection does not depend on it painting. */
+.header-inner picture source,
+.hero-content picture source,
+.footer-inner picture source,
+.venture-product picture source {
+  display: none;
+}
+
 .header-logo {
   height: 36px;
   width: auto;
+  aspect-ratio: 5632 / 2922;
 }
 
 .header-nav {
@@ -146,6 +163,7 @@ section {
   width: clamp(260px, 36vw, 400px);
   height: auto;
   margin-bottom: 2rem;
+  aspect-ratio: 5632 / 2922;
 }
 
 .tagline {
@@ -479,6 +497,7 @@ section {
 .footer-logo {
   height: 44px;
   width: auto;
+  aspect-ratio: 5632 / 2922;
   opacity: 0.65;
   transition: opacity 0.2s ease;
 }
